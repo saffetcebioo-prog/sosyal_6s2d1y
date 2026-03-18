@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6. Sınıf Sosyal Bilgiler Sınavı</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1923;
+  --card: #18273a;
+  --card2: #1e3248;
+  --border: #2a4060;
+  --accent: #f5a623;
+  --accent2: #e8841a;
+  --green: #27c97a;
+  --green-bg: rgba(39,201,122,0.12);
+  --red: #ff5c5c;
+  --red-bg: rgba(255,92,92,0.12);
+  --blue: #4a9eff;
+  --blue-bg: rgba(74,158,255,0.1);
+  --text: #e8edf5;
+  --text2: #8fa3be;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(245,166,35,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(74,158,255,0.05) 0%, transparent 60%);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20px 16px 60px;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  width: 100%; max-width: 680px;
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 24px;
+}
+.topbar-logo {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(245,166,35,0.3);
+}
+.topbar-title { font-size: 13px; color: var(--text2); line-height: 1.3; }
+.topbar-title strong { display: block; font-size: 15px; color: var(--text); font-weight: 800; }
+.topbar-right { margin-left: auto; text-align: right; }
+.topbar-right .q-counter { font-size: 22px; font-weight: 900; color: var(--accent); }
+.topbar-right .q-label { font-size: 11px; color: var(--text2); letter-spacing: 1px; text-transform: uppercase; }
+
+/* ── PROGRESS ── */
+.progress-wrap { width: 100%; max-width: 680px; margin-bottom: 28px; }
+.progress-track {
+  height: 6px; background: var(--border); border-radius: 99px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--blue));
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+.progress-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--text2); }
+
+/* ── SECTION PILL ── */
+.section-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 99px; padding: 5px 14px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--text2);
+  margin-bottom: 16px;
+}
+.section-pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+/* ── CARD ── */
+.card {
+  width: 100%; max-width: 680px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 32px 28px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  animation: slideIn 0.35s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideIn {
+  from { opacity:0; transform:translateY(18px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.q-type-badge {
+  font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.q-type-badge::before {
+  content: ''; display: block; width: 3px; height: 14px;
+  background: var(--accent); border-radius: 2px;
+}
+
+.q-text {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 20px; line-height: 1.55;
+  color: var(--text); margin-bottom: 24px;
+  font-weight: 400;
+}
+.q-text strong { color: var(--accent); font-weight: 600; }
+
+/* ── OPTIONS ── */
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 18px; border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: rgba(255,255,255,0.02);
+  cursor: pointer; transition: all 0.18s;
+  font-size: 15px; color: var(--text);
+  user-select: none;
+}
+.option:hover:not(.locked) { border-color: var(--accent); background: rgba(245,166,35,0.07); }
+.option.selected { border-color: var(--blue); background: var(--blue-bg); }
+.option.opt-correct { border-color: var(--green); background: var(--green-bg); color: var(--green); font-weight: 700; }
+.option.opt-wrong   { border-color: var(--red);   background: var(--red-bg);   color: var(--red); }
+.opt-key {
+  width: 28px; height: 28px; border-radius: 7px;
+  border: 1.5px solid var(--border); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: var(--text2);
+  transition: all 0.18s;
+}
+.option.selected .opt-key { border-color: var(--blue); background: var(--blue); color: white; }
+.option.opt-correct .opt-key { border-color: var(--green); background: var(--green); color: white; }
+.option.opt-wrong   .opt-key { border-color: var(--red);   background: var(--red);   color: white; }
+
+/* ── FEEDBACK PANEL ── */
+.feedback-panel {
+  margin-top: 18px; padding: 14px 18px; border-radius: 10px;
+  font-size: 14px; line-height: 1.55; display: none;
+  border-left: 4px solid;
+}
+.feedback-panel.show { display: block; animation: fadeUp 0.3s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.feedback-panel.fb-ok  { background: var(--green-bg); border-color: var(--green); color: #7effc4; }
+.feedback-panel.fb-err { background: var(--red-bg);   border-color: var(--red);   color: #ffaaaa; }
+.feedback-panel .fb-head { font-weight: 800; font-size: 15px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+.feedback-panel .fb-note { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: rgba(0,0,0,0.25); font-size: 13px; color: var(--text2); }
+.feedback-panel .fb-note strong { color: var(--accent); }
+
+/* ── ACTION BUTTONS ── */
+.btn-row { display: flex; gap: 12px; margin-top: 22px; }
+.btn {
+  padding: 13px 28px; border: none; border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  transition: all 0.18s; letter-spacing: 0.3px;
+}
+.btn-confirm {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #1a0e00;
+  box-shadow: 0 4px 16px rgba(245,166,35,0.3);
+  flex: 1;
+}
+.btn-confirm:hover { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(245,166,35,0.42); }
+.btn-confirm:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+.btn-next {
+  background: linear-gradient(135deg, #2a4a6a, #1e3248);
+  color: var(--text); border: 1.5px solid var(--border);
+  display: none;
+}
+.btn-next.show { display: block; }
+.btn-next:hover { border-color: var(--blue); background: var(--blue-bg); }
+
+/* ── RESULTS PAGE ── */
+#results-page { width: 100%; max-width: 680px; display: none; animation: slideIn .4s ease; }
+.results-hero {
+  background: linear-gradient(135deg, #1e3a1e, #163226);
+  border: 1px solid #2a5a3a;
+  border-radius: var(--radius); padding: 36px 32px;
+  text-align: center; margin-bottom: 20px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+}
+.score-circle {
+  width: 120px; height: 120px; border-radius: 50%;
+  border: 4px solid var(--green);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 30px rgba(39,201,122,0.25);
+}
+.score-circle .score-val { font-size: 42px; font-weight: 900; color: var(--green); line-height: 1; }
+.score-circle .score-lbl { font-size: 11px; color: var(--text2); letter-spacing: 1px; text-transform: uppercase; }
+.results-hero h2 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+.results-hero p { font-size: 14px; color: var(--text2); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 14px; text-align: center;
+}
+.stat-card .sv { font-size: 30px; font-weight: 900; }
+.stat-card .sl { font-size: 11px; color: var(--text2); letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+.stat-card.sc-green .sv { color: var(--green); }
+.stat-card.sc-red .sv { color: var(--red); }
+.stat-card.sc-blue .sv { color: var(--blue); }
+
+/* ── DEVELOPMENT NOTES ── */
+.dev-notes-section {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px 28px;
+  margin-bottom: 20px;
+}
+.dev-notes-section h3 {
+  font-size: 16px; font-weight: 900; color: var(--accent);
+  margin-bottom: 4px; display: flex; align-items: center; gap: 8px;
+}
+.dev-notes-section .subtitle { font-size: 13px; color: var(--text2); margin-bottom: 18px; }
+.topic-group { margin-bottom: 16px; }
+.topic-group:last-child { margin-bottom: 0; }
+.topic-head {
+  font-size: 12px; font-weight: 800; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text2);
+  padding: 4px 10px; background: var(--card2);
+  border-radius: 6px; display: inline-block; margin-bottom: 8px;
+}
+.topic-note {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 10px 14px; border-radius: 8px;
+  background: rgba(255,92,92,0.07); border-left: 3px solid var(--red);
+  margin-bottom: 6px; font-size: 13.5px; line-height: 1.5;
+}
+.topic-note .tn-num { color: var(--red); font-weight: 800; flex-shrink: 0; }
+.topic-note .tn-text { color: var(--text); }
+.topic-note .tn-tip { color: var(--text2); font-size: 12px; margin-top: 3px; }
+
+.btn-restart {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #1a0e00; border: none; border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(245,166,35,0.3);
+  transition: all 0.18s;
+}
+.btn-restart:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(245,166,35,0.42); }
+
+/* ── SCREEN MGMT ── */
+#quiz-page { width: 100%; max-width: 680px; display: flex; flex-direction: column; align-items: center; }
+
+@media(max-width:520px){
+  .card { padding: 22px 18px 20px; }
+  .q-text { font-size: 17px; }
+  .stats-grid { grid-template-columns: repeat(3,1fr); gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- QUIZ PAGE -->
+<div id="quiz-page">
+  <div class="topbar">
+    <div class="topbar-logo">📚</div>
+    <div class="topbar-title">
+      <strong>Sosyal Bilgiler Sınavı</strong>
+      6. Sınıf · 2. Dönem 1. Yazılı
+    </div>
+    <div class="topbar-right">
+      <div class="q-counter" id="top-counter">1 / 50</div>
+      <div class="q-label">Soru</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:2%"></div></div>
+    <div class="progress-labels"><span id="prog-left">0 tamamlandı</span><span id="prog-right">50 soru</span></div>
+  </div>
+
+  <div id="section-pill-wrap"></div>
+
+  <div class="card" id="q-card">
+    <!-- Dynamic content -->
+  </div>
+
+  <div class="btn-row" style="width:100%;max-width:680px;">
+    <button class="btn btn-confirm" id="btn-confirm" onclick="confirmAnswer()" disabled>Onayla</button>
+    <button class="btn btn-next" id="btn-next" onclick="nextQuestion()">Sonraki →</button>
+  </div>
+</div>
+
+<!-- RESULTS PAGE -->
+<div id="results-page">
+  <!-- Dynamic -->
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  QUESTION DATA
+// ══════════════════════════════════════════════
+const questions = [
+  // ── ÇOKTAN SEÇMELİ (30) ──────────────────────
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Malazgirt & Beylikler',
+    text:'Malazgirt Zaferi hangi yıl gerçekleşmiştir?',
+    opts:['1048','1071','1096','1176'], ans:1,
+    explain:'Malazgirt Zaferi 1071 yılında Büyük Selçuklu ile Doğu Roma arasında gerçekleşmiştir.',
+    devtip:'Malazgirt Zaferi\'nin tarihini (1071) ve önemini tekrar çalışınız.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Malazgirt & Beylikler',
+    text:'Malazgirt Savaşı hangi iki devlet arasında yapılmıştır?',
+    opts:['Büyük Selçuklu – Abbasiler','Büyük Selçuklu – Doğu Roma İmparatorluğu','Türkiye Selçuklu – Haçlılar','Osmanlı – Bizans'], ans:1,
+    explain:'Büyük Selçuklu Devleti ile Doğu Roma (Bizans) İmparatorluğu arasında yapılmıştır.',
+    devtip:'Malazgirt Savaşı\'nın taraflarını öğrenin; Büyük Selçuklu ≠ Türkiye Selçuklu.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Malazgirt & Beylikler',
+    text:'Malazgirt Zaferi\'nden sonra Anadolu\'nun fethini Selçuklu ve Türkmen beyliklerine emreden sultan kimdir?',
+    opts:['Sultan Mesud','Sultan I. Kılıç Arslan','Sultan Alp Arslan','Selâhaddin Eyyubi'], ans:2,
+    explain:'Sultan Alp Arslan, zaferden sonra Türkmen beyleri Anadolu\'yu fethetmekle görevlendirmiştir.',
+    devtip:'Sultan Alp Arslan ile I. Kılıç Arslan\'ı karıştırmayın; Alp Arslan Malazgirt komutanıdır.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Malazgirt & Beylikler',
+    text:'Malazgirt Zaferi\'nin Türk tarihi açısından en önemli sonucu nedir?',
+    opts:['İslamiyet\'in Anadolu\'ya girişi','Anadolu\'nun Türklere yurt olarak açılması','Haçlı Seferlerinin başlaması','Osmanlı Devleti\'nin kurulması'], ans:1,
+    explain:'Malazgirt Zaferi Anadolu\'nun Türklere kalıcı yurt olarak açılmasını sağlamıştır.',
+    devtip:'"Devlet ve vatan kuran zafer" ifadesinin ne anlama geldiğini gözden geçirin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Malazgirt & Beylikler',
+    text:'Haritada "2" numarasıyla İzmir çevresinde gösterilen beylik hangisidir?',
+    opts:['Artuklular','Danişmentliler','Çaka Beyliği','Saltuklular'], ans:2,
+    explain:'İzmir ve Ege çevresinde kurulan beylik Çaka Beyliği\'dir.',
+    devtip:'Beş Türk beyliğinin harita üzerindeki konumlarını mutlaka tekrar edin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Malazgirt & Beylikler',
+    text:'Artuklular (1 numaralı beylik) Anadolu\'nun hangi bölgesinde kurulmuştur?',
+    opts:['Ege kıyıları','Güneydoğu Anadolu (Diyarbakır çevresi)','Karadeniz kıyıları','Orta Anadolu'], ans:1,
+    explain:'Artuklular Diyarbakır çevresinde, Güneydoğu Anadolu\'da kurulmuştur.',
+    devtip:'Beylik numaraları ile bölgelerini harita üzerinde ezberleyin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Savaşlar',
+    text:'Miryokefalon Savaşı hangi yıl, hangi taraflar arasında gerçekleşmiştir?',
+    opts:['1071 – Büyük Selçuklu ile Doğu Roma','1176 – Türkiye Selçuklu ile Doğu Roma','1147 – Türkiye Selçuklu ile Haçlılar','1189 – Türkiye Selçuklu ile Haçlı ordusu'], ans:1,
+    explain:'Miryokefalon 1176\'da Türkiye Selçuklu ile Doğu Roma arasında yapılmış, Türklerin Anadolu\'da kalıcılığını pekiştirmiştir.',
+    devtip:'Miryokefalon (1176) ile Malazgirt (1071) ve Pasinler (1048)\'i birbirinden ayırt edin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Savaşlar',
+    text:'Pasinler Savaşı hangi yılda gerçekleşmiştir?',
+    opts:['1071','1096','1048','1147'], ans:2,
+    explain:'Pasinler Savaşı 1048\'de Büyük Selçuklu ile Doğu Roma\'nın ilk büyük çarpışmasıdır.',
+    devtip:'Pasinler, Büyük Selçuklu – Doğu Roma\'nın düzenli ordularının ilk karşılaşmasıdır (1048).' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'I. Haçlı Seferi hangi yıllar arasında gerçekleşmiştir?',
+    opts:['1048–1071','1095–1099','1147–1148','1189–1192'], ans:1,
+    explain:'I. Haçlı Seferi 1095–1099 yılları arasında gerçekleşmiştir.',
+    devtip:'Üç Haçlı Seferi\'nin tarihlerini (1095–99 / 1147–48 / 1189–92) ezberleyin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'I. Haçlı Seferi sonucunda Haçlıların ele geçirdiği şehirler arasında hangisi <strong>yer almaz?</strong>',
+    opts:['Urfa','Antakya','Kudüs','İstanbul'], ans:3,
+    explain:'İstanbul I. Haçlı Seferi\'nde alınmamıştır; Urfa, Antakya ve Kudüs alınmıştır.',
+    devtip:'I. Haçlı Seferi\'nin ele geçirdiği şehirleri ve almadığı şehirleri listeleyin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'I. Haçlı Seferi\'nde Türkiye Selçuklu Devleti\'nin hükümdarı kimdir?',
+    opts:['Sultan Mesud','Sultan Alp Arslan','Sultan I. Kılıç Arslan','Selâhaddin Eyyubi'], ans:2,
+    explain:'I. Haçlı Seferi döneminde (1095–1099) Türkiye Selçuklu\'da Sultan I. Kılıç Arslan hüküm sürmüştür.',
+    devtip:'Hangi sefer döneminde hangi sultanın tahtta olduğunu öğrenin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'I. Haçlı Seferi\'nde İznik kaybedilince yeni başkent neresi olmuştur?',
+    opts:['Ankara','Kayseri','Konya','Sivas'], ans:2,
+    explain:'İznik\'in kaybedilmesinin ardından Türkiye Selçuklu\'nun başkenti Konya olmuştur.',
+    devtip:'Türkiye Selçuklu\'nun başkent değişikliğini ve nedenini öğrenin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'II. Haçlı Seferi\'ne neden olan olay hangisidir?',
+    opts:['Kudüs\'ün Türkler tarafından fethi','Zengi\'nin 1144\'te Urfa\'yı Haçlılardan geri alması','Miryokefalon Savaşı\'nın kazanılması','Pasinler Savaşı\'nın sonuçlanması'], ans:1,
+    explain:'Musul-Halep Atabeyi Zengi\'nin 1144\'te Urfa\'yı geri alması II. Haçlı Seferi\'ni tetiklemiştir.',
+    devtip:'Her Haçlı Seferi\'nin tetikleyici olayını nedensellik zinciriyle çalışın.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'II. Haçlı Seferi döneminde Türkiye Selçuklu\'nun hükümdarı kimdir?',
+    opts:['Sultan I. Kılıç Arslan','Sultan Mesud','Selâhaddin Eyyubi','Sultan Alp Arslan'], ans:1,
+    explain:'II. Haçlı Seferi (1147–1148) döneminde Sultan Mesud tahttaydı.',
+    devtip:'Sultan Mesud dönemini (II. Haçlı Seferi) diğer sultanlardan ayırt edin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'III. Haçlı Seferi\'nin gerçekleşmesine neden olan olay hangisidir?',
+    opts:['Miryokefalon\'un kaybedilmesi','Selâhaddin Eyyubi\'nin 1187\'de Kudüs\'ü fethi','İznik\'in Haçlılarca alınması','Pasinler Savaşı'], ans:1,
+    explain:'Selâhaddin Eyyubi 1187\'de Kudüs\'ü fethetti; bu durum Batı\'yı III. Haçlı Seferi\'ne yöneltti.',
+    devtip:'Selâhaddin Eyyubi\'nin kim olduğunu ve Kudüs ile ilişkisini çalışın.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri',
+    text:'III. Haçlı Seferi hangi yıllar arasındadır?',
+    opts:['1147–1148','1189–1192','1095–1099','1200–1204'], ans:1,
+    explain:'III. Haçlı Seferi 1189–1192 yılları arasında gerçekleşmiştir.',
+    devtip:'Üç seferin tarih aralığını tablo yaparak ezberleyin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri – Sebepler',
+    text:'Haçlı Seferlerinin <strong>ekonomik</strong> sebebi nedir?',
+    opts:['Kutsal yerleri geri almak','Ticaret yollarını kontrol altına almak','Otoriteyi artırmak','Anadolu\'ya yerleşmek'], ans:1,
+    explain:'Doğu-batı ticaret yollarını kontrol etmek Haçlı Seferlerinin ekonomik sebebidir.',
+    devtip:'Sebepleri kategorilere (ekonomik / dinî / siyasi) ayırarak ezberleyin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri – Sebepler',
+    text:'Haçlı Seferlerinin <strong>siyasi</strong> sebebi nedir?',
+    opts:['Ticaret yollarını ele geçirmek','Kutsal yerleri almak','Otoriteyi artırma çabası','Doğu Roma\'yı güçlendirmek'], ans:2,
+    explain:'Papa ve hükümdarların otoritesini artırma çabası siyasi sebeptir.',
+    devtip:'Dinî, ekonomik ve siyasi sebepleri birbirine karıştırmayın.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri – Sonuçlar',
+    text:'Haçlı Seferlerinin <strong>ekonomik sonucu</strong> hangisidir?',
+    opts:['Kilisiye güven azaldı','Doğunun kültürü Avrupa\'ya taşındı','Akdeniz limanlarının önemi arttı, doğu-batı ticareti gelişti','Kağıt ve matbaa Avrupa\'ya geçti'], ans:2,
+    explain:'Akdeniz limanlarının önem kazanması ve ticaretin gelişmesi ekonomik sonuçtur.',
+    devtip:'Sonuçları da sebeplerle aynı şekilde kategorilere ayırın.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri – Sonuçlar',
+    text:'Haçlı Seferlerinin <strong>kültürel sonucu</strong> nedir?',
+    opts:['Akdeniz ticareti geriledi','Doğunun kültürel unsurları Avrupa\'ya taşındı','Kilise otoritesi güçlendi','Haçlılar Kudüs\'ü kalıcı aldı'], ans:1,
+    explain:'Doğunun bilim, sanat ve kültür birikimi Avrupa\'ya aktarılmıştır.',
+    devtip:'Kültürel aktarım kavramını örneklerle (bilim, sanat, felsefe) öğrenin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri – Sonuçlar',
+    text:'Haçlı Seferlerinin <strong>siyasi sonucu</strong> nedir?',
+    opts:['Kilisiye güven arttı','Kralların gücü arttı, Doğu Roma\'nın ömrü uzadı','Ticaret yolları kapandı','Türkler Anadolu\'dan çekildi'], ans:1,
+    explain:'Haçlı Seferleri sayesinde Avrupa\'da krallıklar güçlenmiş, Doğu Roma da bir süre daha ayakta kalabilmiştir.',
+    devtip:'Her sonuç kategorisinde en az bir somut örnek bulun.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Haçlı Seferleri – Sonuçlar',
+    text:'Haçlı Seferlerinin <strong>teknik sonucu</strong> nedir?',
+    opts:['Akdeniz ticareti gelişti','Kağıt ve matbaa gibi teknik buluşlar Avrupa\'ya geçti','Kilise otoritesi güçlendi','Haçlılar Anadolu\'yu ele geçirdi'], ans:1,
+    explain:'Kağıt ve matbaa başta olmak üzere Doğu\'nun teknik buluşları Avrupa\'ya geçmiştir.',
+    devtip:'Teknik sonuçlara örnek verebilmek için kağıt ve matbaanın önemini araştırın.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Demokrasi',
+    text:'Demokrasi nasıl tanımlanır?',
+    opts:['Hükümdarın mutlak yetkiyle yönetmesi','Halkın egemenliği temeline dayanan yönetim biçimi','Dini kurumların ülkeyi yönetmesi','Ordunun ülkeyi yönetmesi'], ans:1,
+    explain:'Demokrasi, halkın egemenliği temeline dayanan yönetim biçimidir.',
+    devtip:'Demokrasinin tanımını ezberleyin ve diğer yönetim biçimleriyle karşılaştırın.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Demokrasi',
+    text:'Aşağıdakilerden hangisi demokrasinin niteliklerinden <strong>biri değildir?</strong>',
+    opts:['Özgürlük','Eşitlik','Saltanat','Millî Egemenlik'], ans:2,
+    explain:'Saltanat, demokrasinin değil monarşinin özelliğidir.',
+    devtip:'Demokrasinin 7 niteliğini listeleyin: özgürlük, katılım, çoğulculuk, eşitlik, hukukun üstünlüğü, seçme-seçilme hakkı, millî egemenlik.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Demokrasi',
+    text:'"Hukukun üstünlüğü" ilkesi ne anlama gelir?',
+    opts:['Yalnızca devlet başkanı kanun koyabilir','Herkes kanunlar önünde eşittir; kimse kanunun üstünde değildir','Sadece hâkimler kanun yapabilir','Kanunlar yalnızca zenginlere uygulanır'], ans:1,
+    explain:'Hukukun üstünlüğü; kimsenin kanunun üzerinde olmadığı, herkese eşit şekilde uygulandığı ilkesidir.',
+    devtip:'Hukukun üstünlüğünü günlük hayattan örneklerle pekiştirin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Hak ve Sorumluluklar',
+    text:'"Hak" kavramının tanımı aşağıdakilerden hangisidir?',
+    opts:['Kişiye anayasa ve kanunlarla tanınmış özgürlük yetkileri','Kişinin topluma karşı görevleri','Devletin koyduğu ceza kuralları','Yalnızca devlet başkanına tanınan ayrıcalıklar'], ans:0,
+    explain:'Hak; bir özgürlüğün sağlanması için kişiye anayasa ve kanunlar ile tanınmış yetkilerdir.',
+    devtip:'Hak ile sorumluluk/görev kavramlarını birbirinden net biçimde ayırt edin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Hak ve Sorumluluklar',
+    text:'Aşağıdakilerden hangisi okulda bir öğrencinin <strong>hakkıdır?</strong>',
+    opts:['Derslerini zamanında yapmak','Eğitim almak ve fikirlerini özgürce ifade etmek','Okul kurallarına uymak','Okula zamanında gitmek'], ans:1,
+    explain:'Eğitim almak ve düşüncelerini ifade etmek bir öğrencinin okulda sahip olduğu haklardır.',
+    devtip:'Hak ve sorumlulukları; aile, okul, yakın çevre için ayrı ayrı listeleyin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Hak ve Sorumluluklar',
+    text:'Aşağıdakilerden hangisi ailede bir bireyin <strong>sorumluluğudur?</strong>',
+    opts:['Barınma ve beslenme hakkını kullanmak','Uygun ortam sağlanmasını talep etmek','Ev işlerinde yardımcı olmak ve aile bireylerine saygılı davranmak','Oyun oynama hakkını kullanmak'], ans:2,
+    explain:'Ev işlerinde yardımcı olmak ve saygılı davranmak aile içi sorumluluktur.',
+    devtip:'Haklar talep edilir; sorumluluklar yerine getirilir. Bu ayrımı iyice kavrayın.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Hak ve Sorumluluklar',
+    text:'Sorumluluk sahibi vatandaşın özelliklerinden hangisi <strong>yanlıştır?</strong>',
+    opts:['Vergi vermek gibi vatandaşlık görevlerinin önemini bilir','Toplumun millî ve manevi değerlerini korumaya isteklidir','Kamu mallarını özensiz kullanır','Toplumsal sorunların çözümü için öneriler sunar'], ans:2,
+    explain:'Kamu mallarını özensiz kullanmak sorumsuz bir davranıştır; iyi vatandaş kamu mallarını özenli kullanır.',
+    devtip:'İyi vatandaşın özelliklerini listeleyin ve her biri için günlük hayattan örnek verin.' },
+
+  { type:'mc', section:'Çoktan Seçmeli', topic:'Hak ve Sorumluluklar',
+    text:'Yakın çevrede bir bireyin <strong>sorumluluğu</strong> hangisidir?',
+    opts:['Güvenlik içinde oyun oynama hakkını kullanmak','Çevreyi temiz tutmak ve insanlara saygılı davranmak','Fikir ve düşüncelerini özgürce ifade etmek','Eğitim almak hakkını talep etmek'], ans:1,
+    explain:'Çevreyi temiz tutmak ve insanlara saygı göstermek yakın çevredeki sorumluluklardandır.',
+    devtip:'Yakın çevre sorumlulukları ile aile ve okul sorumluluklarını karşılaştırın.' },
+
+  // ── BOŞLUK DOLDURMA (10) – MC formatında 4 seçenek ──────────────────
+  { type:'blank', section:'Boşluk Doldurma', topic:'Malazgirt & Beylikler',
+    text:'Büyük Selçuklu Devleti ile Doğu Roma arasında 1071\'de gerçekleşen savaşın adı <strong>___________</strong> Zaferi\'dir.',
+    opts:['Pasinler','Miryokefalon','Malazgirt','Manzikert Ovası'], ans:2,
+    explain:'1071\'de gerçekleşen bu savaşın adı Malazgirt Zaferi\'dir.',
+    devtip:'Temel savaş isimlerini ve tarihlerini birbirine karıştırmayın.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Malazgirt & Beylikler',
+    text:'Sultan Alp Arslan\'ın emri üzerine Anadolu\'da kurulan bağımsız siyasi yapılara <strong>___________</strong> adı verilir.',
+    opts:['İmparatorluk','Beylik','Atabeylik','Sultanlık'], ans:1,
+    explain:'Anadolu\'da kurulan bu bağımsız siyasi yapılara beylik denir.',
+    devtip:'"Beylik" kavramını tanımlayın ve örnekler verin.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Haçlı Seferleri',
+    text:'I. Haçlı Seferi\'nde İznik kaybedilince Türkiye Selçuklu Devleti\'nin yeni başkenti <strong>___________</strong> olmuştur.',
+    opts:['Ankara','Kayseri','Sivas','Konya'], ans:3,
+    explain:'Yeni başkent Konya olmuştur.',
+    devtip:'Türkiye Selçuklu başkent değişikliğini öğrenin.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Haçlı Seferleri',
+    text:'II. Haçlı Seferi\'ne neden olan kişi Musul-Halep Atabeyi <strong>___________</strong>\'dir.',
+    opts:['Selâhaddin Eyyubi','Sultan Mesud','İmâdeddin Zengi','Sultan I. Kılıç Arslan'], ans:2,
+    explain:'İmâdeddin Zengi 1144\'te Urfa\'yı Haçlılardan geri alarak II. Haçlı Seferi\'ni tetiklemiştir.',
+    devtip:'İmâdeddin Zengi\'nin kim olduğunu ve hangi sefere yol açtığını öğrenin.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Haçlı Seferleri',
+    text:'Selâhaddin Eyyubi\'nin 1187\'de Kudüs\'ü fethetmesi <strong>___________</strong>. Haçlı Seferi\'ne neden olmuştur.',
+    opts:['I.','II.','III.','IV.'], ans:2,
+    explain:'1187 Kudüs fethinin ardından III. Haçlı Seferi (1189–1192) düzenlenmiştir.',
+    devtip:'Her Haçlı Seferi\'nin tetikleyicisini ve tarihini birlikte öğrenin.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Haçlı Seferleri – Sebepler & Sonuçlar',
+    text:'Haçlı Seferlerinin ekonomik sebebi <strong>___________</strong> yollarını kontrol altına almaktır.',
+    opts:['Kara','Ticaret','Deniz','İpek'], ans:1,
+    explain:'Ticaret yollarını kontrol etmek Haçlı Seferlerinin ekonomik sebebidir.',
+    devtip:'Ticaret yollarının dönemin ekonomisi için ne anlam ifade ettiğini araştırın.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Haçlı Seferleri – Sebepler & Sonuçlar',
+    text:'Haçlı Seferlerinin dinî sonucu olarak <strong>___________</strong> ve din adamlarına duyulan güven azalmıştır.',
+    opts:['Devlet','Kilise','Ordu','Saltanat'], ans:1,
+    explain:'Kilise ve din adamlarına güvenin azalması Haçlı Seferlerinin dinî sonucudur.',
+    devtip:'Haçlı Seferlerinin sonuçlarını kategori kategori öğrenin.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Demokrasi',
+    text:'Demokrasi, <strong>___________</strong> egemenliği temeline dayanan yönetim biçimidir.',
+    opts:['Hükümdar','Halk','Ordu','Kilise'], ans:1,
+    explain:'Demokrasi halkın egemenliğine dayanır.',
+    devtip:'Demokrasinin kısa tanımını sözlü olarak da söyleyebilecek kadar öğrenin.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Hak ve Sorumluluklar',
+    text:'Vatandaşlık hakları ve sorumlulukları, bireyin yaşadığı <strong>___________</strong> ile olan ilişkilerinin temel unsurlarıdır.',
+    opts:['Aile','Okul','Devlet','Mahalle'], ans:2,
+    explain:'Vatandaşlık hakları ve sorumlulukları bireyin devletle olan ilişkisinin temelidir.',
+    devtip:'Vatandaşlık kavramını devlet-birey ilişkisi çerçevesinde ele alın.' },
+
+  { type:'blank', section:'Boşluk Doldurma', topic:'Haçlı Seferleri – Sebepler & Sonuçlar',
+    text:'Haçlı Seferlerinin teknik sonucu olarak <strong>___________</strong> ve matbaa gibi buluşlar Avrupa\'ya geçmiştir.',
+    opts:['Barut','Pusula','Kağıt','Teleskop'], ans:2,
+    explain:'Kağıt ve matbaa Doğu\'dan Avrupa\'ya geçen önemli teknik buluşlardır.',
+    devtip:'Kağıt ve matbaanın Avrupa medeniyetine etkilerini araştırın.' },
+
+  // ── DOĞRU / YANLIŞ (10) – D / Y seçenekli ──────────────────────────
+  { type:'tf', section:'Doğru / Yanlış', topic:'Malazgirt & Beylikler',
+    text:'Malazgirt Zaferi sonucunda Doğu Roma kuvvetleri Türk beylerinin ilerlemesini engelleyebilmiştir.',
+    opts:['Doğru','Yanlış'], ans:1,
+    explain:'YANLIŞ – Doğu Roma, bütün çabalarına rağmen Türklerin ilerlemesini engelleyememiştir.',
+    devtip:'Malazgirt\'in sonuçlarını tekrar okuyun; Doğu Roma\'nın durumu net anlatılmaktadır.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Haçlı Seferleri',
+    text:'I. Haçlı Seferi sonucunda Haçlılar Urfa, Antakya ve Kudüs\'ü ele geçirmiştir.',
+    opts:['Doğru','Yanlış'], ans:0,
+    explain:'DOĞRU – I. Haçlı Seferi\'nde bu üç şehir Haçlıların eline geçmiştir.',
+    devtip:'I. Haçlı Seferi\'nin somut sonuçlarını (alınan şehirler) listeleyerek öğrenin.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Haçlı Seferleri',
+    text:'II. Haçlı Seferi\'nde Haçlılar hedeflerine ulaşmayı başarmıştır.',
+    opts:['Doğru','Yanlış'], ans:1,
+    explain:'YANLIŞ – II. Haçlı Seferi\'nde Sultan Mesud\'un başarılı savunması karşısında Haçlılar amacına ulaşamamıştır.',
+    devtip:'Haçlı Seferlerinden hangisinin başarıya ulaştığını, hangisinin ulaşamadığını çalışın.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Haçlı Seferleri',
+    text:'III. Haçlı Seferi de hedeflerine ulaşamamıştır.',
+    opts:['Doğru','Yanlış'], ans:0,
+    explain:'DOĞRU – III. Haçlı Seferi\'nde de Haçlılar amacına ulaşamamıştır.',
+    devtip:'Üç seferin sonuçlarını (başarılı/başarısız) karşılaştırmalı olarak not alın.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Haçlı Seferleri – Sonuçlar',
+    text:'Haçlı Seferleri sonucunda kilise ve din adamlarına duyulan güven artmıştır.',
+    opts:['Doğru','Yanlış'], ans:1,
+    explain:'YANLIŞ – Haçlı Seferleri kilise otoritesini zayıflatmış, güven azalmıştır.',
+    devtip:'Haçlı Seferlerinin dinî sonucu ile dinî sebebini karıştırmayın.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Demokrasi',
+    text:'Demokraside seçme ve seçilme hakkı yalnızca zenginlere tanınmıştır.',
+    opts:['Doğru','Yanlış'], ans:1,
+    explain:'YANLIŞ – Demokraside seçme ve seçilme hakkı tüm vatandaşlara eşit biçimde tanınır.',
+    devtip:'Eşitlik ilkesi ile seçme-seçilme hakkını birlikte değerlendirin.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Hak ve Sorumluluklar',
+    text:'Haklar, kişilerin toplumda eşit ve özgür yaşamasını sağlar.',
+    opts:['Doğru','Yanlış'], ans:0,
+    explain:'DOĞRU – Haklar, bireylerin toplumda eşit ve özgür yaşamasının güvencesidir.',
+    devtip:'Hakların tanımını ve işlevini iyi kavrayın.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Hak ve Sorumluluklar',
+    text:'Sorumluluklar yalnızca yasalarla belirlenen kurallara uymayı kapsar; gönüllü katkıları kapsamaz.',
+    opts:['Doğru','Yanlış'], ans:1,
+    explain:'YANLIŞ – Sorumluluklar yasalara uymayı kapsadığı gibi topluma gönüllü katkıları da kapsar.',
+    devtip:'Sorumlulukların yasal boyutunun yanında ahlaki/gönüllü boyutunu da öğrenin.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Savaşlar',
+    text:'Miryokefalon Savaşı, Türklerin Anadolu\'da kalıcı olmalarını sağlamıştır.',
+    opts:['Doğru','Yanlış'], ans:0,
+    explain:'DOĞRU – Miryokefalon (1176) Türklerin Anadolu\'daki varlığını kesinleştirmiştir.',
+    devtip:'Miryokefalon\'un önemini kısaca özetleyebilmeli ve tarihi (1176) bilmelisiniz.' },
+
+  { type:'tf', section:'Doğru / Yanlış', topic:'Savaşlar',
+    text:'Pasinler Savaşı, Büyük Selçuklu ile Doğu Roma\'nın düzenli ordularının karşı karşıya geldiği ilk savaştır.',
+    opts:['Doğru','Yanlış'], ans:0,
+    explain:'DOĞRU – Pasinler Savaşı (1048) bu iki tarafın ilk büyük düzenli ordu çarpışmasıdır.',
+    devtip:'Pasinler\'in "ilk" özelliğini vurgulayarak öğrenin.' },
+];
+
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let current = 0;
+let selected = null;
+let confirmed = false;
+let score = 0;
+const wrongs = []; // {qidx, topic, devtip}
+
+// ══════════════════════════════════════════════
+//  RENDER
+// ══════════════════════════════════════════════
+function render() {
+  if (current >= questions.length) { showResults(); return; }
+  const q = questions[current];
+  selected = null; confirmed = false;
+
+  // Progress
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('prog-fill').style.width = Math.max(pct,2)+'%';
+  document.getElementById('prog-left').textContent = current+' tamamlandı';
+  document.getElementById('top-counter').textContent = (current+1)+' / '+questions.length;
+
+  // Section pill
+  const pillColors = { 'Çoktan Seçmeli':'#4a9eff', 'Boşluk Doldurma':'#27c97a', 'Doğru / Yanlış':'#ff5c5c' };
+  document.getElementById('section-pill-wrap').innerHTML =
+    `<div class="section-pill"><span class="dot" style="background:${pillColors[q.section]}"></span>${q.section} · ${q.topic}</div>`;
+
+  // Type badge
+  const badges = { mc:'Çoktan Seçmeli', blank:'Boşluk Doldurma', tf:'Doğru / Yanlış' };
+
+  // Build options HTML
+  let optsHTML = '';
+  if (q.type === 'tf') {
+    optsHTML = q.opts.map((o,i) =>
+      `<div class="option" id="opt-${i}" onclick="pick(${i})">
+        <div class="opt-key">${o[0]}</div>${o}
+      </div>`).join('');
+  } else {
+    const keys = ['A','B','C','D'];
+    optsHTML = q.opts.map((o,i) =>
+      `<div class="option" id="opt-${i}" onclick="pick(${i})">
+        <div class="opt-key">${keys[i]}</div>${o}
+      </div>`).join('');
+  }
+
+  document.getElementById('q-card').innerHTML = `
+    <div class="q-type-badge">${badges[q.type]}</div>
+    <div class="q-text">${q.text}</div>
+    <div class="options" id="opts-wrap">${optsHTML}</div>
+    <div class="feedback-panel" id="fb-panel"></div>
+  `;
+
+  // Buttons
+  document.getElementById('btn-confirm').disabled = true;
+  document.getElementById('btn-confirm').style.display = 'block';
+  document.getElementById('btn-next').className = 'btn btn-next';
+}
+
+function pick(idx) {
+  if (confirmed) return;
+  selected = idx;
+  document.querySelectorAll('.option').forEach((el,i) => {
+    el.classList.toggle('selected', i===idx);
+  });
+  document.getElementById('btn-confirm').disabled = false;
+}
+
+function confirmAnswer() {
+  if (selected === null || confirmed) return;
+  confirmed = true;
+  const q = questions[current];
+  const correct = q.ans;
+  const isOk = selected === correct;
+  if (isOk) score++;
+  else wrongs.push({ qidx: current, topic: q.topic, devtip: q.devtip, qtext: q.text });
+
+  // Style options
+  document.querySelectorAll('.option').forEach((el,i) => {
+    el.classList.add('locked');
+    if (i === correct) el.classList.add('opt-correct');
+    else if (i === selected && !isOk) el.classList.add('opt-wrong');
+  });
+
+  // Feedback
+  const fb = document.getElementById('fb-panel');
+  fb.className = 'feedback-panel show ' + (isOk ? 'fb-ok' : 'fb-err');
+  fb.innerHTML = isOk
+    ? `<div class="fb-head">✓ Doğru!</div>${q.explain}`
+    : `<div class="fb-head">✗ Yanlış</div>${q.explain}
+       <div class="fb-note"><strong>📌 Geliştir:</strong> ${q.devtip}</div>`;
+
+  document.getElementById('btn-confirm').disabled = true;
+  document.getElementById('btn-confirm').style.display = 'none';
+  document.getElementById('btn-next').className = 'btn btn-next show';
+}
+
+function nextQuestion() {
+  current++;
+  render();
+}
+
+// ══════════════════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════════════════
+function showResults() {
+  document.getElementById('quiz-page').style.display = 'none';
+  const rp = document.getElementById('results-page');
+  rp.style.display = 'block';
+
+  const total = questions.length;
+  const wrong = wrongs.length;
+  const blank = 0;
+  const puan = score * 2;
+
+  let emoji = '🌟', msg = 'Mükemmel bir performans!';
+  if (puan < 50) { emoji = '📖'; msg = 'Eksiklerini gidermek için ders notlarını tekrar oku.'; }
+  else if (puan < 70) { emoji = '📚'; msg = 'İyi ilerliyorsun! Yanlış konuları tekrar çalış.'; }
+  else if (puan < 90) { emoji = '👏'; msg = 'Güzel iş! Küçük eksiklikleri kapatmak için konuları gözden geçir.'; }
+
+  // Group wrongs by topic
+  const topicMap = {};
+  wrongs.forEach(w => {
+    if (!topicMap[w.topic]) topicMap[w.topic] = [];
+    topicMap[w.topic].push(w);
+  });
+
+  let wrongHTML = '';
+  if (wrongs.length === 0) {
+    wrongHTML = `<div style="text-align:center;color:var(--green);font-weight:700;padding:16px;">🎉 Hiç yanlışınız yok! Harika!</div>`;
+  } else {
+    Object.entries(topicMap).forEach(([topic, items]) => {
+      wrongHTML += `<div class="topic-group">
+        <div class="topic-head">${topic}</div>`;
+      items.forEach((w,i) => {
+        wrongHTML += `<div class="topic-note">
+          <div class="tn-num">✗</div>
+          <div>
+            <div class="tn-text">${w.qtext.replace(/<[^>]+>/g,'')}</div>
+            <div class="tn-tip">💡 ${w.devtip}</div>
+          </div>
+        </div>`;
+      });
+      wrongHTML += `</div>`;
+    });
+  }
+
+  rp.innerHTML = `
+    <div class="results-hero">
+      <div class="score-circle">
+        <div class="score-val">${puan}</div>
+        <div class="score-lbl">Puan</div>
+      </div>
+      <h2>${emoji} Sınav Tamamlandı!</h2>
+      <p>${msg}</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card sc-green"><div class="sv">${score}</div><div class="sl">Doğru</div></div>
+      <div class="stat-card sc-red"><div class="sv">${wrong}</div><div class="sl">Yanlış</div></div>
+      <div class="stat-card sc-blue"><div class="sv">${total}</div><div class="sl">Toplam</div></div>
+    </div>
+    ${wrongs.length > 0 ? `
+    <div class="dev-notes-section">
+      <h3>🎯 Geliştirmen Gereken Konular</h3>
+      <p class="subtitle">Aşağıdaki konuları tekrar çalışman önerilir:</p>
+      ${wrongHTML}
+    </div>` : ''}
+    <button class="btn-restart" onclick="restartQuiz()">🔄 Sınavı Yeniden Başlat</button>
+  `;
+}
+
+function restartQuiz() {
+  current = 0; score = 0; selected = null; confirmed = false;
+  wrongs.length = 0;
+  document.getElementById('results-page').style.display = 'none';
+  document.getElementById('quiz-page').style.display = 'flex';
+  render();
+}
+
+// ── START ──
+render();
+</script>
+</body>
+</html>
